@@ -1,0 +1,134 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EconoDeal • Index</title><style>
+:root{--bg:#ffffff;--surface:#ffffff;--ink:#0f172a;--muted:#64748b;--accent:#2563eb;--good:#166534;--warn:#b45309;--border:#e2e8f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink)}
+.header{padding:18px;border-bottom:1px solid var(--border);background:#fff;position:sticky;top:0;z-index:10}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.nav h1{font-size:20px;margin:0}
+.nav .spacer{flex:1}
+.lang button{border:1px solid var(--border);background:#fff;color:var(--ink);padding:8px 10px;border-radius:10px;cursor:pointer}
+.lang button.active{background:var(--accent);border-color:#c7d2fe;color:#fff}
+.container{max-width:1240px;margin:0 auto;padding:18px}
+.controls{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
+@media(min-width:1180px){.controls{grid-template-columns:1fr 1fr 1fr 1fr 1fr 1fr 1fr}}
+.control input,.control select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--ink)}
+.topbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}
+.btn{display:inline-block;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:#f8fafc;color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.primary{background:#2563eb;color:#fff;border-color:#c7d2fe}
+.grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:12px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;display:flex;gap:12px;padding:12px}
+.thumb{width:110px;min-width:110px;height:110px;border-radius:12px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid var(--border)}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.meta{flex:1}
+.title{font-weight:600;margin:0 0 4px 0;line-height:1.25}
+.brand{font-size:12px;color:var(--muted);margin-bottom:6px}
+.cat{font-size:12px;color:var(--muted);margin-bottom:6px}
+.price{display:flex;gap:8px;align-items:baseline;margin:8px 0}
+.now{font-size:18px;font-weight:700;color:var(--good)}
+.was{font-size:13px;color:#94a3b8;text-decoration:line-through}
+.stock{font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.hidden{display:none}
+.count{font-size:12px;color:var(--muted);margin-left:auto}
+.footer{margin:20px 0;color:var(--muted);font-size:12px;text-align:center}
+.badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#f1f5f9;border:1px solid var(--border);font-size:12px;color:#0f172a}
+.badge.discount{background:#ecfeff;border-color:#a5f3fc}
+</style></head><body>
+<div class="header"><div class="nav"><h1>EconoDeal</h1><span class="spacer"></span><div class="lang"><button data-lang="fr" class="active">FR</button><button data-lang="en">EN</button><button data-lang="es">ES</button></div></div></div>
+<div class="container">
+  <div class="topbar">
+    <a class="btn primary" href="liquidations.html">Liquidations (avec filtre %)</a>
+    <a class="btn" href="canadian_tire.html">Canadian Tire</a>
+    <a class="btn" href="walmart.html">Walmart</a>
+    <a class="btn" href="bestbuy.html">Best Buy</a>
+    <a class="btn" href="patrick_morin.html">Patrick Morin</a>
+  </div>
+  <p class="brand">Thème blanc • FR/EN/ES • Filtres magasin/marque/catégorie/prix + <strong>% de rabais</strong> sur la page Liquidations.</p>
+  <div class="footer">© 2025 EconoDeal — Flat bundle</div>
+</div>
+<script>
+const I18N = {
+  fr:{search:"Rechercher un produit...",brand:"Marque",store:"Magasin",category:"Catégorie",retailer:"Détaillant",minPrice:"Prix min",maxPrice:"Prix max",discountMin:"Rabais min %",sort:"Trier",sortTitleAZ:"Titre (A→Z)",sortTitleZA:"Titre (Z→A)",sortPriceLow:"Prix (bas → haut)",sortPriceHigh:"Prix (haut → bas)",reset:"Réinitialiser",openProduct:"Voir le produit",amazonSearch:"Amazon (recherche)",ebaySearch:"eBay (recherche)",items:"article(s)"},
+  en:{search:"Search a product...",brand:"Brand",store:"Store",category:"Category",retailer:"Retailer",minPrice:"Min price",maxPrice:"Max price",discountMin:"Min discount %",sort:"Sort",sortTitleAZ:"Title (A→Z)",sortTitleZA:"Title (Z→A)",sortPriceLow:"Price (low → high)",sortPriceHigh:"Price (high → low)",reset:"Reset",openProduct:"Open product",amazonSearch:"Amazon (search)",ebaySearch:"eBay (search)",items:"item(s)"},
+  es:{search:"Buscar un producto...",brand:"Marca",store:"Tienda",category:"Categoría",retailer:"Minorista",minPrice:"Precio mín.",maxPrice:"Precio máx.",discountMin:"Descuento mín %",sort:"Ordenar",sortTitleAZ:"Título (A→Z)",sortTitleZA:"Título (Z→A)",sortPriceLow:"Precio (bajo → alto)",sortPriceHigh:"Precio (alto → bajo)",reset:"Reiniciar",openProduct:"Abrir producto",amazonSearch:"Amazon (búsqueda)",ebaySearch:"eBay (búsqueda)",items:"artículo(s)"}
+};
+function setLang(lang){
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key = el.getAttribute("data-i18n"); const t = (I18N[lang]||I18N.fr)[key]||key;
+    if(el.tagName==="INPUT" && el.placeholder) el.placeholder = t;
+    else if(el.tagName==="OPTION") el.textContent = t;
+    else el.textContent = t;
+  });
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active", b.dataset.lang===lang));
+  localStorage.setItem("econodeal_lang", lang);
+}
+function parsePrice(txt){ if(!txt) return NaN; const n = parseFloat((''+txt).replace(',', '.')); return isNaN(n)?NaN:n; }
+function wireFilters(ids, extraSort){
+  const getLang = ()=> localStorage.getItem("econodeal_lang") || "fr";
+  const update = ()=>{
+    const q = ids.q? document.getElementById(ids.q).value.toLowerCase().trim() : '';
+    const sort = ids.sort? document.getElementById(ids.sort).value : 'title_asc';
+    const brand = ids.brand? document.getElementById(ids.brand).value : '';
+    const store = ids.store? document.getElementById(ids.store).value : '';
+    const category = ids.category? document.getElementById(ids.category).value : '';
+    const retailer = ids.retailer? document.getElementById(ids.retailer).value : '';
+    const minP = ids.minp? parseFloat((document.getElementById(ids.minp).value||'').replace(',', '.')) : NaN;
+    const maxP = ids.maxp? parseFloat((document.getElementById(ids.maxp).value||'').replace(',', '.')) : NaN;
+    const minDisc = ids.mindisc? parseFloat((document.getElementById(ids.mindisc).value||'').replace(',', '.')) : NaN;
+    const cards = Array.from(document.querySelectorAll('.card'));
+    let visible = 0;
+    cards.forEach(card=>{
+      const text = card.getAttribute('data-text');
+      const br = card.getAttribute('data-brand');
+      const st = card.getAttribute('data-store');
+      const cat = card.getAttribute('data-cat');
+      const ret = card.getAttribute('data-retailer');
+      const p = parsePrice(card.getAttribute('data-price'));
+      const disc = parseFloat(card.getAttribute('data-discount')||'NaN');
+      let show = true;
+      if(q && !text.includes(q)) show = false;
+      if(show && brand && br !== brand) show = false;
+      if(show && store && st !== store) show = false;
+      if(show && category && cat !== category) show = false;
+      if(show && retailer && ret !== retailer) show = false;
+      if(show && !Number.isNaN(minP) && !Number.isNaN(p) && p < minP) show = false;
+      if(show && !Number.isNaN(maxP) && !Number.isNaN(p) && p > maxP) show = false;
+      if(show && !Number.isNaN(minDisc)) { if(Number.isNaN(disc) || disc < minDisc) show = false; }
+      card.classList.toggle('hidden', !show);
+      if(show) visible++;
+    });
+    const grid = document.querySelector('.grid');
+    const shown = Array.from(document.querySelectorAll('.card:not(.hidden)'));
+    shown.sort((a,b)=>{
+      if(sort==='price_asc'||sort==='price_desc'){
+        const pa=parsePrice(a.getAttribute('data-price')); const pb=parsePrice(b.getAttribute('data-price'));
+        if(isNaN(pa)&&isNaN(pb)) return 0; if(isNaN(pa)) return 1; if(isNaN(pb)) return -1;
+        return sort==='price_asc' ? (pa-pb) : (pb-pa);
+      }
+      if(sort==='title_asc'||sort==='title_desc'){
+        const ta=a.getAttribute('data-title'); const tb=b.getAttribute('data-title');
+        return sort==='title_asc' ? ta.localeCompare(tb) : tb.localeCompare(ta);
+      }
+      if(extraSort){ return extraSort(a,b,sort); }
+      return 0;
+    });
+    shown.forEach(el=>grid.appendChild(el));
+    document.getElementById('count').textContent = visible + ' ' + (I18N[getLang()]||I18N.fr).items;
+  };
+  ['q','sort','brand','store','category','retailer','minp','maxp','mindisc'].forEach(id=>{
+    if(ids[id]){
+      const el = document.getElementById(ids[id]);
+      el && el.addEventListener(id==='sort'?'change':'input', update);
+    }
+  });
+  update();
+}
+document.addEventListener('DOMContentLoaded', ()=>{
+  const lang = localStorage.getItem("econodeal_lang") || "fr";
+  setLang(lang);
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click', ()=>setLang(b.dataset.lang)));
+});
+document.addEventListener('DOMContentLoaded',()=>{setLang(localStorage.getItem("econodeal_lang")||"fr");});</script>
+</body></html>
